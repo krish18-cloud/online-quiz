@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">Q</div>
+            <span>Quiz<span class="brand-highlight">Master</span></span>
+        </div>
+        <div class="nav-tag">KNOWLEDGE ARENA</div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- START SCREEN -->
+        <section id="start-screen" class="screen start-screen">
+            <div class="hero-label">
+                <span class="live-dot"></span>
+                YOUR LEARNING JOURNEY STARTS HERE
+            </div>
+
+            <h1>Challenge Your<br><span class="gradient-text">Knowledge.</span></h1>
+
+            <p class="hero-description">
+                Test your skills, beat the clock and become a QuizMaster.
+                Are you ready for the challenge?
+            </p>
+
+            <div class="setup-card">
+                <div class="card-heading">
+                    <h2>Set Up Your Quiz</h2>
+                    <p>Customize your challenge before you begin.</p>
+                </div>
+
+                <label for="player-name">YOUR NAME</label>
+                <input type="text" id="player-name" placeholder="Enter your name">
+
+                <label for="category">SELECT CATEGORY</label>
+                <select id="category">
+                    <option value="all">All Categories</option>
+                    <option value="cpp">C++ Programming</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="javascript">JavaScript</option>
+                </select>
+
+                <label for="difficulty">SELECT DIFFICULTY</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+
+                <p id="start-error" class="error"></p>
+
+                <button id="start-btn" class="primary-btn">
+                    Start Your Quiz <span>→</span>
+                </button>
+
+                <div class="setup-footer">
+                    <span>✦ Timed Challenge</span>
+                    <span>✦ Instant Results</span>
+                    <span>✦ Track Your Score</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen quiz-screen hide">
+
+            <div class="quiz-heading">
+                <div>
+                    <div class="small-label">CURRENT CHALLENGE</div>
+                    <h2>Let's Test Your Skills</h2>
+                    <p>Good luck, <span id="player-display"></span>!</p>
+                </div>
+
+                <div class="timer-card">
+                    <span class="timer-icon">◷</span>
+                    <div>
+                        <small>TIME LEFT</small>
+                        <strong id="timer">30</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="question-number">Question 1</span>
+                    <span id="score">Score: 0</span>
+                </div>
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-label">YOUR QUESTION</div>
+                <h2 id="question">Question will appear here</h2>
+
+                <div id="answer-buttons" class="answer-grid"></div>
+
+                <p id="feedback" class="feedback"></p>
+            </div>
+
+            <div class="quiz-navigation">
+                <button id="previous-btn" class="secondary-btn">← Previous</button>
+                <button id="next-btn" class="primary-btn">Next Question →</button>
+                <button id="submit-btn" class="primary-btn">Submit Quiz ✓</button>
+            </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="result-screen" class="screen result-screen hide">
+
+            <div class="result-header">
+                <div class="trophy">🏆</div>
+                <div class="hero-label">CHALLENGE COMPLETED</div>
+                <h1>Great Work!</h1>
+                <p id="welcome-result">Here are your results.</p>
+            </div>
+
+            <div class="score-card">
+                <span>YOUR FINAL SCORE</span>
+                <h2 id="final-score">0 / 0</h2>
+                <p id="result-message">Keep learning and keep growing!</p>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card correct-card">
+                    <span>✓</span>
+                    <strong id="correct-count">0</strong>
+                    <small>Correct</small>
+                </div>
+
+                <div class="result-card wrong-card">
+                    <span>✕</span>
+                    <strong id="wrong-count">0</strong>
+                    <small>Incorrect</small>
+                </div>
+
+                <div class="result-card unanswered-card">
+                    <span>○</span>
+                    <strong id="unanswered-count">0</strong>
+                    <small>Unanswered</small>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h2>Answer Review</h2>
+                <div id="answer-review"></div>
+            </div>
+
+            <div class="leaderboard-card">
+                <h2>🏅 Leaderboard</h2>
+                <p>Top performers</p>
+                <div id="leaderboard"></div>
+            </div>
+
+            <button id="restart-btn" class="primary-btn restart-btn">
+                ↻ Play Again
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>QUIZMASTER © 2026 · LEARN. PLAY. ACHIEVE.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
